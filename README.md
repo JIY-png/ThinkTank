@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ThinkTank
 
-## Getting Started
+ThinkTank is a small website that helps students build effective study habits through short, practical tips. Built with [Next.js](https://nextjs.org) (App Router), React and [Heroicons](https://heroicons.com). IT415 Individual Activity.
 
-First, run the development server:
+## Features
+
+- **Tips** (`/tips`): searchable, filterable list of study tips
+  - Categories: Planning, Focus, Learning, Wellbeing
+  - Bookmark tips and filter by "Saved" (stored in `localStorage`)
+- **Tip of the Day** on the home page, one tip per calendar day
+- **Pomodoro timer** (`/timer`): 25-minute focus / 5-minute break, with an in-page alert, beeps and an optional browser notification when a session ends
+- **Dark mode** (follows your system setting), **mobile-friendly layout**, sticky header with active-link highlighting
+- Skip link, keyboard focus outlines and reduced-motion support
+- Custom 404 page; `/techniques` redirects to `/tips`
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+Other scripts: `npm run build` (production build) and `npm start` (serve the build).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project structure
 
-## Learn More
+```
+app/
+  layout.js        Root layout, header, footer, title template
+  page.js          Home page
+  tips/page.js     Tips page
+  timer/page.js    Timer page
+  not-found.js     404 page
+  globals.css      Styles (CSS variables for light/dark themes)
+components/
+  Header.js, NavLinks.js   Site header and navigation
+  TipCard.js               Reusable card
+  TipsExplorer.js          Search, filters and bookmarks
+  TipOfTheDay.js           Daily tip banner
+  PomodoroTimer.js         Timer with alerts
+lib/
+  tips.js                  Tip data and categories
+  useSavedTips.js          localStorage bookmark hook
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Adding a tip
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Add an entry to the `tips` array in `lib/tips.js` with an `id`, `category`, a Heroicons `Icon`, a `title` and a `description`.
